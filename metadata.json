@@ -1,0 +1,6 @@
+{
+  "name": "NisaaTech",
+  "description": "Agence digitale marocaine 100 % féminine pour les coopératives et startups : sites web, réseaux sociaux et commandes par WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

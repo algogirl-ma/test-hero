@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-plaster: #f6f1e8;
+  --color-plaster-deep: #ebe2d3;
+  --color-sand: #d8c8b3;
+  --color-ink: #1f1b17;
+  --color-ink-muted: #52483e;
+  --color-emerald-brand: #165b43;
+  --color-emerald-deep: #0f4432;
+  --color-brass: #9b7a2f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-plaster);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-plaster);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth fade-in up motion for hero Moroccan studio products */
+@keyframes heroFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-product-enter {
+  animation: heroFadeInUp 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-product-item {
+  transform: translate3d(0, 0, 0);
+  opacity: 0.98;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+
+.group:hover .hero-product-item,
+.group:focus-visible .hero-product-item {
+  transform: translate3d(0, -14px, 0);
+  opacity: 1;
+}
+
+.hero-product-shadow {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.hero-product-label {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.group:hover .hero-product-label,
+.group:focus-visible .hero-product-label {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-product-enter {
+    animation: none;
+  }
+  .hero-product-item,
+  .hero-product-shadow,
+  .hero-product-label {
+    transition: none;
+  }
+}
